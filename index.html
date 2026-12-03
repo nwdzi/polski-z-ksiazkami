@@ -387,6 +387,8 @@ function merge(a, b){                       // объединить прогре
     if((b.t || 0) > (a.t || 0) && bb.cur) ab.cur = bb.cur;
     // место чтения: берём более свежее (у каждого своя метка времени)
     if(bb.rd && (!ab.rd || (bb.rd.t || 0) > (ab.rd.t || 0))) ab.rd = bb.rd;
+    // сколько страниц каждой главы прочитано: берём наибольшее
+    if(bb.rdm){ ab.rdm = ab.rdm || {}; for(const [k, v] of Object.entries(bb.rdm)) ab.rdm[k] = Math.max(ab.rdm[k] || 0, v || 0); }
   }
   a.t = Math.max(a.t || 0, b.t || 0);
   return a;
@@ -703,12 +705,14 @@ function renderSidebar(){
   if(mode === 'read'){
     const rd = readPos();
     $('asideTitle').textContent = bookMeta.title;
+    const rdm = bookState(bid).rdm || {};
     $('chapters').innerHTML = bookMeta.chapters.map(ch => {
-      const n = pagesOf(ch.id).length, on = rd.c === ch.id;
-      return `<button class="ch ${on ? 'active' : ''}" type="button" data-id="${esc(ch.id)}">
-        <span class="t">${esc(ch.pl)}<em>${on ? `стр. ${rd.p + 1}/${n}` : `${n} стр.`}</em></span>
+      const n = pagesOf(ch.id).length, on = rd.c === ch.id, got = Math.min(rdm[ch.id] || 0, n), full = got >= n;
+      const right = on ? `стр. ${rd.p + 1}/${n}` : full ? 'прочитано ✓' : got ? `стр. ${got}/${n}` : `${n} стр.`;
+      return `<button class="ch ${on ? 'active' : ''} ${full ? 'full' : ''}" type="button" data-id="${esc(ch.id)}">
+        <span class="t">${esc(ch.pl)}<em>${right}</em></span>
         <span class="ru">${esc(ch.ru)}</span>
-        <span class="pb"><i style="width:${on ? (rd.p + 1) / n * 100 : 0}%"></i></span>
+        <span class="pb"><i style="width:${got / n * 100}%"></i></span>
       </button>`;
     }).join('');
     $('total').innerHTML = 'Нажмите на слово — появится перевод. У переведённых предложений в подсказке есть «Перевод предложения».<br>Листать: кнопки, стрелки ← → или свайп.';
@@ -1076,7 +1080,16 @@ function renderRead(scroll){
   const before = list.slice(0, ci).reduce((s, c) => s + (c.total || 0), 0);
   const onP = pages[rd.p].flat(), lastK = onP.length ? onP[onP.length - 1] : 0;
   const rpct = Math.min(100, (before + lastK + 1) / allS * 100);
-  if(Math.abs((rd.pct || 0) - rpct) > 0.001){ rd.pct = rpct; save(); }
+  const bsr = bookState(bookMeta.id);
+  let dirty = false;
+  if(!bsr.rdm){                                            // первый раз: главы до текущего места считаем прочитанными
+    bsr.rdm = {};
+    list.slice(0, ci).forEach(c => { bsr.rdm[c.id] = pagesOf(c.id).length; });
+    dirty = true;
+  }
+  if((bsr.rdm[meta.id] || 0) < rd.p + 1){ bsr.rdm[meta.id] = rd.p + 1; dirty = true; }
+  if(Math.abs((rd.pct || 0) - rpct) > 0.001){ rd.pct = rpct; dirty = true; }
+  if(dirty) save();
   $('pickBook').hidden = true;
   $('replaceBook').parentElement.hidden = IS_DEV;          // локально текст берётся из папки сам
   ['ptools', 'page'].forEach(id => $(id).hidden = false);
