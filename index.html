@@ -118,6 +118,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .pg{display:flex;align-items:center;gap:10px}
 .pg .tr{flex:1;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
 .pg .tr i{display:block;height:100%;background:var(--ok);border-radius:5px}
+.pg .lb{font-size:11.5px;color:var(--muted);width:4.6em;flex:none}
+.pg.rdg{margin-top:-4px}
+.pg.rdg .tr i{background:var(--accent)}
+.pg.rdg b{color:var(--accent)}
+.pg.zero .lb{color:var(--faint)}
 .pg b{font-size:12.5px;font-weight:600;color:var(--ok);font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
 .pg.zero b{color:var(--faint)}
 .soon{font-size:12px;color:var(--faint);margin-top:-4px}
@@ -380,6 +385,8 @@ function merge(a, b){                       // объединить прогре
       if(!x || (c.r || '').length > (x.r || '').length || ((c.r || '').length === (x.r || '').length && (c.i||0) > (x.i||0))) ab.ch[cid] = c;
     }
     if((b.t || 0) > (a.t || 0) && bb.cur) ab.cur = bb.cur;
+    // место чтения: берём более свежее (у каждого своя метка времени)
+    if(bb.rd && (!ab.rd || (bb.rd.t || 0) > (ab.rd.t || 0))) ab.rd = bb.rd;
   }
   a.t = Math.max(a.t || 0, b.t || 0);
   return a;
@@ -518,6 +525,7 @@ function renderLibrary(){
   $('grid').innerHTML = LIB.map(b => {
     const p = bookPct(b), ready = b.chapters.some(c => c.n);
     const label = p > 0 && p < 1 ? '<1%' : Math.floor(p) + '%';
+    const bs = state.books[b.id], rp = bs && bs.rd && bs.rd.pct ? bs.rd.pct : 0;    // прочитано в режиме чтения
     return `<div class="bk" data-id="${esc(b.id)}">
       <div class="cv">${coverHtml(b)}
         <div class="modes">
@@ -528,7 +536,8 @@ function renderLibrary(){
       </div>
       <div class="tt">${esc(b.title)}</div>
       <div class="au">${esc(b.author)}</div>
-      <div class="pg ${p ? '' : 'zero'}"><span class="tr"><i style="width:${p.toFixed(2)}%"></i></span><b>${label}</b></div>
+      <div class="pg ${p ? '' : 'zero'}"><span class="lb">Учёба</span><span class="tr"><i style="width:${p.toFixed(2)}%"></i></span><b>${label}</b></div>
+      <div class="pg rdg ${rp ? '' : 'zero'}"><span class="lb">Чтение</span><span class="tr"><i style="width:${rp.toFixed(2)}%"></i></span><b>${rp > 0 && rp < 1 ? '<1%' : Math.floor(rp) + '%'}</b></div>
       ${ready ? '' : '<div class="soon">ещё не разобрана · можно читать</div>'}
     </div>`;
   }).join('');
@@ -704,7 +713,7 @@ function renderSidebar(){
     }).join('');
     $('total').innerHTML = 'Нажмите на слово — появится перевод. У переведённых предложений в подсказке есть «Перевод предложения».<br>Листать: кнопки, стрелки ← → или свайп.';
     document.querySelectorAll('.ch').forEach(b => b.onclick = () => {
-      bookState(bid).rd = {c: b.dataset.id, p: 0}; showTr = false; save(); closeDrawer(); renderRead(true);
+      bookState(bid).rd = {c: b.dataset.id, p: 0, t: Date.now()}; showTr = false; save(); closeDrawer(); renderRead(true);
     });
     return;
   }
@@ -1062,6 +1071,12 @@ function renderRead(scroll){
   $('readTitle').innerHTML = `${esc(meta.pl)}<small>${esc(meta.ru)}</small>`;
   $('readStats').innerHTML = `<span>Страница <b>${rd.p + 1}</b> из ${pages.length}</span><span>Глава <b>${ci + 1}</b> из ${list.length}</span>`;
   $('readBar').style.width = ((rd.p + 1) / pages.length * 100) + '%';
+  // сколько книги прочитано (для полоски «Чтение» на полке): по последнему предложению на этой странице
+  const allS = list.reduce((s, c) => s + (c.total || 0), 0) || 1;
+  const before = list.slice(0, ci).reduce((s, c) => s + (c.total || 0), 0);
+  const onP = pages[rd.p].flat(), lastK = onP.length ? onP[onP.length - 1] : 0;
+  const rpct = Math.min(100, (before + lastK + 1) / allS * 100);
+  if(Math.abs((rd.pct || 0) - rpct) > 0.001){ rd.pct = rpct; save(); }
   $('pickBook').hidden = true;
   $('replaceBook').parentElement.hidden = IS_DEV;          // локально текст берётся из папки сам
   ['ptools', 'page'].forEach(id => $(id).hidden = false);
@@ -1119,7 +1134,7 @@ function turn(d){
   let ci = list.findIndex(c => c.id === rd.c), p = rd.p + d;
   if(p >= pagesOf(rd.c).length){ if(ci >= list.length - 1) return; ci++; p = 0; }
   else if(p < 0){ if(ci <= 0) return; ci--; p = pagesOf(list[ci].id).length - 1; }
-  bookState(bookMeta.id).rd = {c: list[ci].id, p};
+  bookState(bookMeta.id).rd = {c: list[ci].id, p, t: Date.now()};
   showTr = false;                                         // на новой странице перевод снова скрыт
   save(); renderRead(true);
 }
@@ -1140,7 +1155,7 @@ $('nextPage').onclick = () => turn(1);
 $('toRead').onclick = e => {
   e.preventDefault();
   const bs = bookState(bookMeta.id), ch = curChapter();
-  if(!bs.rd || bs.rd.c !== ch.id) bs.rd = {c: ch.id, p: 0};
+  if(!bs.rd || bs.rd.c !== ch.id) bs.rd = {c: ch.id, p: 0, t: Date.now()};
   save(); location.hash = 'read-' + bookMeta.id;
 };
 $('toLearn').onclick = e => {
