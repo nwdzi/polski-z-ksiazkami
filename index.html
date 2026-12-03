@@ -403,10 +403,43 @@ function setSync(s){
     'Синхронизация недоступна здесь — прогресс на этом устройстве';
 }
 
+/* Синхронизация вне claude.ai: Google Таблица через веб-приложение Apps Script (столбцы: ник, прогресс JSON, дата). */
+const SYNC_URL = 'https://script.google.com/macros/s/AKfycbw6N4FJnd3QAJvCSy7pJXAYypRZ0pYX0L6DGfAyRSs5NhlNA66m_sGZYE0G3YcOvy8qKQ/exec';
+const sheetKey = () => login.trim().toLowerCase();
+async function sheetsGet(){
+  const r = await fetch(SYNC_URL + '?login=' + encodeURIComponent(sheetKey())).then(x => x.json());
+  return r && r.data && r.data.progress ? norm(r.data.progress) : null;
+}
+async function pullSheets(){                               // подтянуть изменения с других устройств
+  if(!login || db || !remoteRef) return;
+  try{
+    const remote = await sheetsGet();
+    if(!remote) return;
+    const m = merge(state, remote);
+    if(!same(m, state)){ state = m; ls.set(cacheKey(), state); rerender(); }
+    setSync('on');
+  }catch(e){ setSync('err'); }
+}
+async function connectSheets(){
+  try{
+    const remote = (await sheetsGet()) || blank();
+    const merged = merge(remote, state), changed = !same(merged, state);
+    remoteRef = {
+      set: obj => fetch(SYNC_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+        body: JSON.stringify({login: sheetKey(), data: obj})}).then(x => x.json()).then(x => { if(!x || !x.ok) throw new Error('save'); })
+    };
+    state = merged; ls.set(cacheKey(), state);
+    if(!same(merged, remote)) push(); else setSync('on');
+    if(changed) rerender();
+  }catch(e){ remoteRef = null; setSync('err'); }
+}
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') pullSheets(); });
+
 async function connect(){
   if(unsub){ try{ unsub(); }catch(e){} unsub = null; }
   remoteRef = null; setSync('off');
-  if(!login || !db) return;
+  if(!login) return;
+  if(!db){ if(SYNC_URL) await connectSheets(); return; }
   try{
     const ref = db.doc('progress/' + slug(login));
     const snap = await ref.get();
@@ -453,7 +486,7 @@ $('loginBtn').onclick = () => {
   $('dlgText').textContent = login
     ? (remoteRef ? 'Прогресс сохраняется под этим именем и доступен на любом устройстве, где вы войдёте с ним же.' : 'Сейчас прогресс сохраняется только на этом устройстве: синхронизация здесь недоступна.')
     : 'Введите имя — под ним сохранится прогресс. Войдите с тем же именем на телефоне или другом компьютере, и продолжите с того же места.';
-  $('dlgNote').textContent = login ? '' : (db ? 'Пароля пока нет: любой, кто знает имя, увидит этот прогресс.' : 'Синхронизация между устройствами здесь пока не работает — прогресс сохранится в этом браузере.');
+  $('dlgNote').textContent = login ? '' : (db || SYNC_URL ? 'Пароля пока нет: любой, кто знает имя, увидит этот прогресс.' : 'Синхронизация между устройствами здесь пока не работает — прогресс сохранится в этом браузере.');
   m.hidden = false;
   if(!login) setTimeout(() => $('loginInput').focus(), 30);
 };
