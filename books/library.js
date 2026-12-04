@@ -6,7 +6,7 @@ window.LIBRARY = [
   "ru": "Ведьмак. Последнее желание",
   "author": "Andrzej Sapkowski",
   "cover": null,
-  "file": "books/wiedzmin.js",
+  "file": "books/wiedzmin.js?v=0b175d0c",
   "chapters": [
    {
     "id": "glos1",
@@ -107,7 +107,7 @@ window.LIBRARY = [
   "ru": "Маленькое Лихо и каменный ангел",
   "author": "Marta Kisiel",
   "cover": "books/covers/licho1.jpg",
-  "file": "books/licho1.js",
+  "file": "books/licho1.js?v=c8bfffd9",
   "chapters": [
    {
     "id": "licho1_01",
@@ -250,7 +250,7 @@ window.LIBRARY = [
   "ru": "Маленькое Лихо и тайна Небожонка",
   "author": "Marta Kisiel",
   "cover": "books/covers/licho2.jpg",
-  "file": "books/licho2.js",
+  "file": "books/licho2.js?v=b44991de",
   "chapters": [
    {
     "id": "licho2_01",
@@ -365,7 +365,7 @@ window.LIBRARY = [
   "ru": "Пожизненно",
   "author": "Marta Kisiel",
   "cover": "books/covers/dozywocie.jpg",
-  "file": "books/dozywocie.js",
+  "file": "books/dozywocie.js?v=7a608a13",
   "chapters": [
    {
     "id": "dozywocie_01",
