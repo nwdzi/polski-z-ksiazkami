@@ -662,5 +662,956 @@ window.LIBRARY = [
     "total": 116
    }
   ]
+ },
+ {
+  "id": "wiedzma",
+  "title": "Wiedźma z Wilżyńskiej Doliny",
+  "ru": "",
+  "author": "Anna Brzezińska",
+  "cover": "books/covers/wiedzma.jpg",
+  "file": null,
+  "readOnly": true,
+  "chapters": [
+   {
+    "id": "wiedzma_01",
+    "pl": "Po prostu jeszcze jedno polowanie na smoka",
+    "ru": "",
+    "n": 0,
+    "total": 1310
+   },
+   {
+    "id": "wiedzma_02",
+    "pl": "Babie lato",
+    "ru": "",
+    "n": 0,
+    "total": 880
+   },
+   {
+    "id": "wiedzma_03",
+    "pl": "Powrót władyki",
+    "ru": "",
+    "n": 0,
+    "total": 767
+   },
+   {
+    "id": "wiedzma_04",
+    "pl": "Powrót kmiecia",
+    "ru": "",
+    "n": 0,
+    "total": 734
+   },
+   {
+    "id": "wiedzma_05",
+    "pl": "Rusałka",
+    "ru": "",
+    "n": 0,
+    "total": 612
+   },
+   {
+    "id": "wiedzma_06",
+    "pl": "Zagubione dzieci",
+    "ru": "",
+    "n": 0,
+    "total": 1373
+   },
+   {
+    "id": "wiedzma_07",
+    "pl": "Wiosna władyki",
+    "ru": "",
+    "n": 0,
+    "total": 502
+   }
+  ]
+ },
+ {
+  "id": "silanizsza",
+  "title": "Siła Niższa",
+  "ru": "",
+  "author": "Marta Kisiel",
+  "cover": "books/covers/silanizsza.jpg",
+  "file": null,
+  "readOnly": true,
+  "chapters": [
+   {
+    "id": "silanizsza_01",
+    "pl": "Rozdział 1",
+    "ru": "",
+    "n": 0,
+    "total": 151
+   },
+   {
+    "id": "silanizsza_02",
+    "pl": "Rozdział 2",
+    "ru": "",
+    "n": 0,
+    "total": 85
+   },
+   {
+    "id": "silanizsza_03",
+    "pl": "Rozdział 3",
+    "ru": "",
+    "n": 0,
+    "total": 162
+   },
+   {
+    "id": "silanizsza_04",
+    "pl": "Rozdział 4",
+    "ru": "",
+    "n": 0,
+    "total": 226
+   },
+   {
+    "id": "silanizsza_05",
+    "pl": "Rozdział 5",
+    "ru": "",
+    "n": 0,
+    "total": 265
+   },
+   {
+    "id": "silanizsza_06",
+    "pl": "Rozdział 6",
+    "ru": "",
+    "n": 0,
+    "total": 176
+   },
+   {
+    "id": "silanizsza_07",
+    "pl": "Rozdział 7",
+    "ru": "",
+    "n": 0,
+    "total": 191
+   },
+   {
+    "id": "silanizsza_08",
+    "pl": "Rozdział 8",
+    "ru": "",
+    "n": 0,
+    "total": 213
+   },
+   {
+    "id": "silanizsza_09",
+    "pl": "Rozdział 9",
+    "ru": "",
+    "n": 0,
+    "total": 250
+   },
+   {
+    "id": "silanizsza_10",
+    "pl": "Rozdział 10",
+    "ru": "",
+    "n": 0,
+    "total": 253
+   },
+   {
+    "id": "silanizsza_11",
+    "pl": "Rozdział 11",
+    "ru": "",
+    "n": 0,
+    "total": 207
+   },
+   {
+    "id": "silanizsza_12",
+    "pl": "Rozdział 12",
+    "ru": "",
+    "n": 0,
+    "total": 309
+   },
+   {
+    "id": "silanizsza_13",
+    "pl": "Rozdział 13",
+    "ru": "",
+    "n": 0,
+    "total": 208
+   },
+   {
+    "id": "silanizsza_14",
+    "pl": "Rozdział 14",
+    "ru": "",
+    "n": 0,
+    "total": 185
+   },
+   {
+    "id": "silanizsza_15",
+    "pl": "Rozdział 15",
+    "ru": "",
+    "n": 0,
+    "total": 190
+   },
+   {
+    "id": "silanizsza_16",
+    "pl": "Rozdział 16",
+    "ru": "",
+    "n": 0,
+    "total": 185
+   },
+   {
+    "id": "silanizsza_17",
+    "pl": "Rozdział 17",
+    "ru": "",
+    "n": 0,
+    "total": 233
+   },
+   {
+    "id": "silanizsza_18",
+    "pl": "Rozdział 18",
+    "ru": "",
+    "n": 0,
+    "total": 181
+   },
+   {
+    "id": "silanizsza_19",
+    "pl": "Rozdział 19",
+    "ru": "",
+    "n": 0,
+    "total": 205
+   },
+   {
+    "id": "silanizsza_20",
+    "pl": "Rozdział 20",
+    "ru": "",
+    "n": 0,
+    "total": 237
+   },
+   {
+    "id": "silanizsza_21",
+    "pl": "Rozdział 21",
+    "ru": "",
+    "n": 0,
+    "total": 210
+   },
+   {
+    "id": "silanizsza_22",
+    "pl": "Rozdział 22",
+    "ru": "",
+    "n": 0,
+    "total": 351
+   },
+   {
+    "id": "silanizsza_23",
+    "pl": "Rozdział 23",
+    "ru": "",
+    "n": 0,
+    "total": 267
+   }
+  ]
+ },
+ {
+  "id": "wtemdenat",
+  "title": "Wtem denat",
+  "ru": "",
+  "author": "Marta Kisiel",
+  "cover": "books/covers/wtemdenat.jpg",
+  "file": null,
+  "readOnly": true,
+  "chapters": [
+   {
+    "id": "wtemdenat_01",
+    "pl": "STAN OSOBOWY",
+    "ru": "",
+    "n": 0,
+    "total": 26
+   },
+   {
+    "id": "wtemdenat_02",
+    "pl": "LOJALNE OSTRZEŻENIE",
+    "ru": "",
+    "n": 0,
+    "total": 4
+   },
+   {
+    "id": "wtemdenat_03",
+    "pl": "PROLOG",
+    "ru": "",
+    "n": 0,
+    "total": 20
+   },
+   {
+    "id": "wtemdenat_04",
+    "pl": "ROZDZIAŁ 1",
+    "ru": "",
+    "n": 0,
+    "total": 194
+   },
+   {
+    "id": "wtemdenat_05",
+    "pl": "ROZDZIAŁ 2",
+    "ru": "",
+    "n": 0,
+    "total": 339
+   },
+   {
+    "id": "wtemdenat_06",
+    "pl": "ROZDZIAŁ 3",
+    "ru": "",
+    "n": 0,
+    "total": 273
+   },
+   {
+    "id": "wtemdenat_07",
+    "pl": "ROZDZIAŁ 4",
+    "ru": "",
+    "n": 0,
+    "total": 243
+   },
+   {
+    "id": "wtemdenat_08",
+    "pl": "ROZDZIAŁ 5",
+    "ru": "",
+    "n": 0,
+    "total": 402
+   },
+   {
+    "id": "wtemdenat_09",
+    "pl": "ROZDZIAŁ 6",
+    "ru": "",
+    "n": 0,
+    "total": 202
+   },
+   {
+    "id": "wtemdenat_10",
+    "pl": "ROZDZIAŁ 7",
+    "ru": "",
+    "n": 0,
+    "total": 258
+   },
+   {
+    "id": "wtemdenat_11",
+    "pl": "ROZDZIAŁ 8",
+    "ru": "",
+    "n": 0,
+    "total": 247
+   },
+   {
+    "id": "wtemdenat_12",
+    "pl": "ROZDZIAŁ 9",
+    "ru": "",
+    "n": 0,
+    "total": 272
+   },
+   {
+    "id": "wtemdenat_13",
+    "pl": "ROZDZIAŁ 10",
+    "ru": "",
+    "n": 0,
+    "total": 295
+   },
+   {
+    "id": "wtemdenat_14",
+    "pl": "ROZDZIAŁ 11",
+    "ru": "",
+    "n": 0,
+    "total": 319
+   },
+   {
+    "id": "wtemdenat_15",
+    "pl": "ROZDZIAŁ 12",
+    "ru": "",
+    "n": 0,
+    "total": 157
+   },
+   {
+    "id": "wtemdenat_16",
+    "pl": "ROZDZIAŁ 13",
+    "ru": "",
+    "n": 0,
+    "total": 299
+   },
+   {
+    "id": "wtemdenat_17",
+    "pl": "ROZDZIAŁ 14",
+    "ru": "",
+    "n": 0,
+    "total": 350
+   },
+   {
+    "id": "wtemdenat_18",
+    "pl": "ROZDZIAŁ 15",
+    "ru": "",
+    "n": 0,
+    "total": 218
+   },
+   {
+    "id": "wtemdenat_19",
+    "pl": "ROZDZIAŁ 16",
+    "ru": "",
+    "n": 0,
+    "total": 339
+   },
+   {
+    "id": "wtemdenat_20",
+    "pl": "ROZDZIAŁ 17",
+    "ru": "",
+    "n": 0,
+    "total": 283
+   },
+   {
+    "id": "wtemdenat_21",
+    "pl": "ROZDZIAŁ 18",
+    "ru": "",
+    "n": 0,
+    "total": 282
+   },
+   {
+    "id": "wtemdenat_22",
+    "pl": "ROZDZIAŁ 19",
+    "ru": "",
+    "n": 0,
+    "total": 255
+   },
+   {
+    "id": "wtemdenat_23",
+    "pl": "ROZDZIAŁ 20",
+    "ru": "",
+    "n": 0,
+    "total": 357
+   },
+   {
+    "id": "wtemdenat_24",
+    "pl": "ROZDZIAŁ 21",
+    "ru": "",
+    "n": 0,
+    "total": 202
+   },
+   {
+    "id": "wtemdenat_25",
+    "pl": "ROZDZIAŁ 22",
+    "ru": "",
+    "n": 0,
+    "total": 215
+   },
+   {
+    "id": "wtemdenat_26",
+    "pl": "ROZDZIAŁ 23",
+    "ru": "",
+    "n": 0,
+    "total": 268
+   },
+   {
+    "id": "wtemdenat_27",
+    "pl": "ROZDZIAŁ 24",
+    "ru": "",
+    "n": 0,
+    "total": 193
+   },
+   {
+    "id": "wtemdenat_28",
+    "pl": "ROZDZIAŁ 25",
+    "ru": "",
+    "n": 0,
+    "total": 82
+   }
+  ]
+ },
+ {
+  "id": "oczyuroczne",
+  "title": "Oczy uroczne",
+  "ru": "",
+  "author": "Marta Kisiel",
+  "cover": "books/covers/oczyuroczne.jpg",
+  "file": null,
+  "readOnly": true,
+  "chapters": [
+   {
+    "id": "oczyuroczne_01",
+    "pl": "Rozdział 1",
+    "ru": "",
+    "n": 0,
+    "total": 307
+   },
+   {
+    "id": "oczyuroczne_02",
+    "pl": "Rozdział 2",
+    "ru": "",
+    "n": 0,
+    "total": 258
+   },
+   {
+    "id": "oczyuroczne_03",
+    "pl": "Rozdział 3",
+    "ru": "",
+    "n": 0,
+    "total": 355
+   },
+   {
+    "id": "oczyuroczne_04",
+    "pl": "Rozdział 4",
+    "ru": "",
+    "n": 0,
+    "total": 357
+   },
+   {
+    "id": "oczyuroczne_05",
+    "pl": "Rozdział 5",
+    "ru": "",
+    "n": 0,
+    "total": 436
+   },
+   {
+    "id": "oczyuroczne_06",
+    "pl": "Rozdział 6",
+    "ru": "",
+    "n": 0,
+    "total": 352
+   },
+   {
+    "id": "oczyuroczne_07",
+    "pl": "Rozdział 7",
+    "ru": "",
+    "n": 0,
+    "total": 261
+   },
+   {
+    "id": "oczyuroczne_08",
+    "pl": "Rozdział 8",
+    "ru": "",
+    "n": 0,
+    "total": 378
+   },
+   {
+    "id": "oczyuroczne_09",
+    "pl": "Rozdział 9",
+    "ru": "",
+    "n": 0,
+    "total": 330
+   },
+   {
+    "id": "oczyuroczne_10",
+    "pl": "Rozdział 10",
+    "ru": "",
+    "n": 0,
+    "total": 393
+   },
+   {
+    "id": "oczyuroczne_11",
+    "pl": "Rozdział 11",
+    "ru": "",
+    "n": 0,
+    "total": 343
+   },
+   {
+    "id": "oczyuroczne_12",
+    "pl": "Rozdział 12",
+    "ru": "",
+    "n": 0,
+    "total": 204
+   },
+   {
+    "id": "oczyuroczne_13",
+    "pl": "Rozdział 13",
+    "ru": "",
+    "n": 0,
+    "total": 278
+   },
+   {
+    "id": "oczyuroczne_14",
+    "pl": "Rozdział 14",
+    "ru": "",
+    "n": 0,
+    "total": 235
+   },
+   {
+    "id": "oczyuroczne_15",
+    "pl": "Rozdział 15",
+    "ru": "",
+    "n": 0,
+    "total": 425
+   },
+   {
+    "id": "oczyuroczne_16",
+    "pl": "Rozdział 16",
+    "ru": "",
+    "n": 0,
+    "total": 248
+   },
+   {
+    "id": "oczyuroczne_17",
+    "pl": "Rozdział 17",
+    "ru": "",
+    "n": 0,
+    "total": 256
+   },
+   {
+    "id": "oczyuroczne_18",
+    "pl": "Rozdział 18",
+    "ru": "",
+    "n": 0,
+    "total": 345
+   },
+   {
+    "id": "oczyuroczne_19",
+    "pl": "Rozdział 19",
+    "ru": "",
+    "n": 0,
+    "total": 253
+   },
+   {
+    "id": "oczyuroczne_20",
+    "pl": "Rozdział 20",
+    "ru": "",
+    "n": 0,
+    "total": 296
+   },
+   {
+    "id": "oczyuroczne_21",
+    "pl": "Rozdział 21",
+    "ru": "",
+    "n": 0,
+    "total": 247
+   }
+  ]
+ },
+ {
+  "id": "jadiablica",
+  "title": "Ja diablica",
+  "ru": "",
+  "author": "Katarzyna Berenika Miszczuk",
+  "cover": "books/covers/jadiablica.jpg",
+  "file": null,
+  "readOnly": true,
+  "chapters": [
+   {
+    "id": "jadiablica_01",
+    "pl": "Rozdział 1",
+    "ru": "",
+    "n": 0,
+    "total": 309
+   },
+   {
+    "id": "jadiablica_02",
+    "pl": "Rozdział 2",
+    "ru": "",
+    "n": 0,
+    "total": 126
+   },
+   {
+    "id": "jadiablica_03",
+    "pl": "Rozdział 3",
+    "ru": "",
+    "n": 0,
+    "total": 137
+   },
+   {
+    "id": "jadiablica_04",
+    "pl": "Rozdział 4",
+    "ru": "",
+    "n": 0,
+    "total": 253
+   },
+   {
+    "id": "jadiablica_05",
+    "pl": "Rozdział 5",
+    "ru": "",
+    "n": 0,
+    "total": 138
+   },
+   {
+    "id": "jadiablica_06",
+    "pl": "Rozdział 6",
+    "ru": "",
+    "n": 0,
+    "total": 309
+   },
+   {
+    "id": "jadiablica_07",
+    "pl": "Rozdział 7",
+    "ru": "",
+    "n": 0,
+    "total": 347
+   },
+   {
+    "id": "jadiablica_08",
+    "pl": "Rozdział 8",
+    "ru": "",
+    "n": 0,
+    "total": 258
+   },
+   {
+    "id": "jadiablica_09",
+    "pl": "Rozdział 9",
+    "ru": "",
+    "n": 0,
+    "total": 175
+   },
+   {
+    "id": "jadiablica_10",
+    "pl": "Rozdział 10",
+    "ru": "",
+    "n": 0,
+    "total": 209
+   },
+   {
+    "id": "jadiablica_11",
+    "pl": "Rozdział 11",
+    "ru": "",
+    "n": 0,
+    "total": 323
+   },
+   {
+    "id": "jadiablica_12",
+    "pl": "Rozdział 12",
+    "ru": "",
+    "n": 0,
+    "total": 246
+   },
+   {
+    "id": "jadiablica_13",
+    "pl": "Rozdział 13",
+    "ru": "",
+    "n": 0,
+    "total": 222
+   },
+   {
+    "id": "jadiablica_14",
+    "pl": "Rozdział 14",
+    "ru": "",
+    "n": 0,
+    "total": 301
+   },
+   {
+    "id": "jadiablica_15",
+    "pl": "Rozdział 15",
+    "ru": "",
+    "n": 0,
+    "total": 361
+   },
+   {
+    "id": "jadiablica_16",
+    "pl": "Rozdział 16",
+    "ru": "",
+    "n": 0,
+    "total": 193
+   },
+   {
+    "id": "jadiablica_17",
+    "pl": "Rozdział 17",
+    "ru": "",
+    "n": 0,
+    "total": 262
+   },
+   {
+    "id": "jadiablica_18",
+    "pl": "Rozdział 18",
+    "ru": "",
+    "n": 0,
+    "total": 243
+   },
+   {
+    "id": "jadiablica_19",
+    "pl": "Rozdział 19",
+    "ru": "",
+    "n": 0,
+    "total": 357
+   },
+   {
+    "id": "jadiablica_20",
+    "pl": "Rozdział 20",
+    "ru": "",
+    "n": 0,
+    "total": 229
+   },
+   {
+    "id": "jadiablica_21",
+    "pl": "Rozdział 21",
+    "ru": "",
+    "n": 0,
+    "total": 131
+   },
+   {
+    "id": "jadiablica_22",
+    "pl": "Rozdział 22",
+    "ru": "",
+    "n": 0,
+    "total": 210
+   },
+   {
+    "id": "jadiablica_23",
+    "pl": "Rozdział 23",
+    "ru": "",
+    "n": 0,
+    "total": 325
+   },
+   {
+    "id": "jadiablica_24",
+    "pl": "Rozdział 24",
+    "ru": "",
+    "n": 0,
+    "total": 356
+   },
+   {
+    "id": "jadiablica_25",
+    "pl": "Rozdział 25",
+    "ru": "",
+    "n": 0,
+    "total": 146
+   },
+   {
+    "id": "jadiablica_26",
+    "pl": "Rozdział 26",
+    "ru": "",
+    "n": 0,
+    "total": 315
+   },
+   {
+    "id": "jadiablica_27",
+    "pl": "Rozdział 27",
+    "ru": "",
+    "n": 0,
+    "total": 329
+   },
+   {
+    "id": "jadiablica_28",
+    "pl": "Rozdział 28",
+    "ru": "",
+    "n": 0,
+    "total": 199
+   },
+   {
+    "id": "jadiablica_29",
+    "pl": "Rozdział 29",
+    "ru": "",
+    "n": 0,
+    "total": 399
+   },
+   {
+    "id": "jadiablica_30",
+    "pl": "Rozdział 30",
+    "ru": "",
+    "n": 0,
+    "total": 308
+   },
+   {
+    "id": "jadiablica_31",
+    "pl": "Rozdział 31",
+    "ru": "",
+    "n": 0,
+    "total": 318
+   },
+   {
+    "id": "jadiablica_32",
+    "pl": "Rozdział 32",
+    "ru": "",
+    "n": 0,
+    "total": 333
+   },
+   {
+    "id": "jadiablica_33",
+    "pl": "Rozdział 33",
+    "ru": "",
+    "n": 0,
+    "total": 238
+   },
+   {
+    "id": "jadiablica_34",
+    "pl": "Rozdział 34",
+    "ru": "",
+    "n": 0,
+    "total": 229
+   },
+   {
+    "id": "jadiablica_35",
+    "pl": "Rozdział 35",
+    "ru": "",
+    "n": 0,
+    "total": 317
+   },
+   {
+    "id": "jadiablica_36",
+    "pl": "Rozdział 36",
+    "ru": "",
+    "n": 0,
+    "total": 271
+   },
+   {
+    "id": "jadiablica_37",
+    "pl": "Rozdział 37",
+    "ru": "",
+    "n": 0,
+    "total": 198
+   },
+   {
+    "id": "jadiablica_38",
+    "pl": "Rozdział 38",
+    "ru": "",
+    "n": 0,
+    "total": 202
+   },
+   {
+    "id": "jadiablica_39",
+    "pl": "Rozdział 39",
+    "ru": "",
+    "n": 0,
+    "total": 313
+   },
+   {
+    "id": "jadiablica_40",
+    "pl": "Rozdział 40",
+    "ru": "",
+    "n": 0,
+    "total": 270
+   },
+   {
+    "id": "jadiablica_41",
+    "pl": "Rozdział 41",
+    "ru": "",
+    "n": 0,
+    "total": 705
+   },
+   {
+    "id": "jadiablica_42",
+    "pl": "Rozdział 43",
+    "ru": "",
+    "n": 0,
+    "total": 445
+   },
+   {
+    "id": "jadiablica_43",
+    "pl": "Rozdział 45",
+    "ru": "",
+    "n": 0,
+    "total": 332
+   },
+   {
+    "id": "jadiablica_44",
+    "pl": "Rozdział 46",
+    "ru": "",
+    "n": 0,
+    "total": 381
+   },
+   {
+    "id": "jadiablica_45",
+    "pl": "Rozdział 47",
+    "ru": "",
+    "n": 0,
+    "total": 108
+   },
+   {
+    "id": "jadiablica_46",
+    "pl": "Rozdział 48",
+    "ru": "",
+    "n": 0,
+    "total": 665
+   },
+   {
+    "id": "jadiablica_47",
+    "pl": "Rozdział 50",
+    "ru": "",
+    "n": 0,
+    "total": 373
+   },
+   {
+    "id": "jadiablica_48",
+    "pl": "Rozdział 51",
+    "ru": "",
+    "n": 0,
+    "total": 191
+   },
+   {
+    "id": "jadiablica_49",
+    "pl": "Rozdział 52",
+    "ru": "",
+    "n": 0,
+    "total": 184
+   }
+  ]
  }
 ];
