@@ -941,14 +941,15 @@ async function runMt(){
     if(sinceSave > 2000){ sinceSave = 0; await idbPut(id, mtData(c)); }
   };
   // Пачка строк одним запросом: склеиваем через « <br> » и режем ответ обратно (перенос строки Chrome склеивает).
-  // Если число строк не совпало — переводим эту пачку по одной (точность важнее скорости).
+  // Если число строк не совпало — делим пачку пополам и пробуем ещё раз (а не переводим всё по одному).
   const batch = async (items) => {
+    if(c.stop) throw 'stop';
+    if(items.length === 1) return [await machineTranslate(items[0])];
     const joined = await machineTranslate(items.join(' <br> '));
     const parts = joined.split(/\s*<br\s*\/?>\s*/i).map(s => s.trim()).filter(s => s.length);
     if(parts.length === items.length) return parts;
-    const out = [];
-    for(const it of items){ if(c.stop) throw 'stop'; out.push(await machineTranslate(it)); }
-    return out;
+    const h = Math.ceil(items.length / 2);
+    return [...await batch(items.slice(0, h)), ...await batch(items.slice(h))];
   };
   try{
     for(const ch of c.text.chapters){
