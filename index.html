@@ -935,25 +935,50 @@ async function runMt(){
   if(c.running){ c.stop = true; return; }
   c.running = true; c.stop = false; c.msg = ''; renderMt();
   const id = c.meta.id;
-  let n = 0;
+  let lastUi = 0, sinceSave = 0;
+  const tick = async (force) => {                                 // прогресс на экране — не чаще раза в секунду
+    if(force || Date.now() - lastUi > 1000){ lastUi = Date.now(); renderMt(); }
+    if(sinceSave > 2000){ sinceSave = 0; await idbPut(id, mtData(c)); }
+  };
+  // Пачка строк одним запросом: склеиваем через перенос строки и режем ответ обратно.
+  // Если число строк не совпало — переводим эту пачку по одной (точность важнее скорости).
+  const batch = async (items) => {
+    const joined = await machineTranslate(items.join('\n'));
+    const parts = joined.split('\n').map(s => s.trim()).filter(s => s.length);
+    if(parts.length === items.length) return parts;
+    const out = [];
+    for(const it of items){ if(c.stop) throw 'stop'; out.push(await machineTranslate(it)); }
+    return out;
+  };
   try{
     for(const ch of c.text.chapters){
       const ours = (c.book.chapters.find(x => x.id === ch.id) || {sentences: []}).sentences, flat = ch.paras.flat();
       ch.mt = ch.mt || [];
+      let group = [], len = 0;
+      const flush = async () => {
+        if(!group.length) return;
+        const res = await batch(group.map(k => flat[k].replace(/\n/g, ' ')));
+        group.forEach((k, i) => { ch.mt[k] = res[i]; });
+        sinceSave += group.length; group = []; len = 0;
+        await tick();
+      };
       for(let k = 0; k < flat.length; k++){
         if(c.stop) throw 'stop';
         if(ours[k] || ch.mt[k]) continue;
-        ch.mt[k] = await machineTranslate(flat[k]);
-        if(++n % 20 === 0) renderMt();
+        group.push(k); len += flat[k].length;
+        if(group.length >= 20 || len > 1800) await flush();
       }
+      await flush();
       await idbPut(id, mtData(c));                                // сохраняем после каждой главы
     }
-    c.text.words = c.text.words || {};                            // затем отдельные слова
-    for(const w of c.words){
+    c.text.words = c.text.words || {};                            // затем отдельные слова, пачками по 50
+    const todo = c.words.filter(w => !c.text.words[w]);
+    for(let i = 0; i < todo.length; i += 50){
       if(c.stop) throw 'stop';
-      if(c.text.words[w]) continue;
-      c.text.words[w] = await machineTranslate(w);
-      if(++n % 50 === 0){ renderMt(); if(n % 1000 === 0) await idbPut(id, mtData(c)); }
+      const part = todo.slice(i, i + 50), res = await batch(part);
+      part.forEach((w, j) => { c.text.words[w] = res[j]; });
+      sinceSave += part.length;
+      await tick();
     }
   }catch(e){
     if(e !== 'stop') c.msg = 'Перевод прервался: ' + ((e && e.message) || e) + '. Нажмите «Продолжить».';
