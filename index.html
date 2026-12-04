@@ -940,11 +940,11 @@ async function runMt(){
     if(force || Date.now() - lastUi > 1000){ lastUi = Date.now(); renderMt(); }
     if(sinceSave > 2000){ sinceSave = 0; await idbPut(id, mtData(c)); }
   };
-  // Пачка строк одним запросом: склеиваем через перенос строки и режем ответ обратно.
+  // Пачка строк одним запросом: склеиваем через « <br> » и режем ответ обратно (перенос строки Chrome склеивает).
   // Если число строк не совпало — переводим эту пачку по одной (точность важнее скорости).
   const batch = async (items) => {
-    const joined = await machineTranslate(items.join('\n'));
-    const parts = joined.split('\n').map(s => s.trim()).filter(s => s.length);
+    const joined = await machineTranslate(items.join(' <br> '));
+    const parts = joined.split(/\s*<br\s*\/?>\s*/i).map(s => s.trim()).filter(s => s.length);
     if(parts.length === items.length) return parts;
     const out = [];
     for(const it of items){ if(c.stop) throw 'stop'; out.push(await machineTranslate(it)); }
