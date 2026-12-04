@@ -531,16 +531,16 @@ function renderLibrary(){
     return `<div class="bk" data-id="${esc(b.id)}">
       <div class="cv">${coverHtml(b)}
         <div class="modes">
-          <button class="m-learn" type="button" data-go="${esc(b.id)}" ${ready ? '' : 'disabled'}>${ready ? 'Учить по предложениям' : 'Перевод скоро'}</button>
+          ${b.readOnly ? '' : `<button class="m-learn" type="button" data-go="${esc(b.id)}" ${ready ? '' : 'disabled'}>${ready ? 'Учить по предложениям' : 'Перевод скоро'}</button>`}
           <button class="m-read" type="button" data-go="read-${esc(b.id)}">Читать книгу</button>
           ${CAN_PREP ? `<button class="m-mt" type="button" data-mt="${esc(b.id)}">Автоперевод для телефона</button>` : ''}
         </div>
       </div>
       <div class="tt">${esc(b.title)}</div>
       <div class="au">${esc(b.author)}</div>
-      <div class="pg ${p ? '' : 'zero'}"><span class="lb">Учёба</span><span class="tr"><i style="width:${p.toFixed(2)}%"></i></span><b>${label}</b></div>
+      ${b.readOnly ? '' : `<div class="pg ${p ? '' : 'zero'}"><span class="lb">Учёба</span><span class="tr"><i style="width:${p.toFixed(2)}%"></i></span><b>${label}</b></div>`}
       <div class="pg rdg ${rp ? '' : 'zero'}"><span class="lb">Чтение</span><span class="tr"><i style="width:${rp.toFixed(2)}%"></i></span><b>${rp > 0 && rp < 1 ? '<1%' : Math.floor(rp) + '%'}</b></div>
-      ${ready ? '' : '<div class="soon">ещё не разобрана · можно читать</div>'}
+      ${b.readOnly ? '<div class="soon">только чтение · перевод через Chrome</div>' : ready ? '' : '<div class="soon">ещё не разобрана · можно читать</div>'}
     </div>`;
   }).join('');
   document.querySelectorAll('.bk').forEach(el => el.onclick = e => {
